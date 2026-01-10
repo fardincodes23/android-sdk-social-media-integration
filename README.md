@@ -1,29 +1,33 @@
-# README #
+# Research Topic: Interacting with Social Media
 
-This README would normally document whatever steps are necessary to get your application up and running.
+## 1. Overview
+This research topic explores how mobile applications communicate with social media platforms. For mobile developers, "interaction" typically falls into two categories:
+1.  **Outbound (Sharing):** Sending text, images, or links from your app to platforms like Facebook, X (Twitter), or LinkedIn.
+2.  **Inbound (Authentication/Data):** Allowing users to sign in using social accounts (SSO) or retrieving user data (profile photos, friend lists).
 
-### What is this repository for? ###
+## 2. Implementation Strategies
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+### Strategy A: The Native Sharesheet (Implicit Intents)
+**Best for:** Simple sharing of text, URLs, or images.
+**Difficulty:** Low
+**Dependencies:** None
 
-### How do I get set up? ###
+The most efficient way to interact with social media on Android is not to integrate a specific SDK (like Facebook's), but to use the Android OS to find *any* app capable of sharing. This relies on **Implicit Intents**.
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+**Code Example (Kotlin):**
 
-### Contribution guidelines ###
+```kotlin
+fun shareToSocialMedia(context: Context, textToShare: String) {
+    // 1. Create the Intent with ACTION_SEND
+    val sendIntent: Intent = Intent().apply {
+        action = Intent.ACTION_SEND
+        putExtra(Intent.EXTRA_TEXT, textToShare)
+        type = "text/plain"
+    }
 
-* Writing tests
-* Code review
-* Other guidelines
+    // 2. Create the "Chooser" (The UI that asks: "Share with...?")
+    val shareIntent = Intent.createChooser(sendIntent, "Share this via...")
 
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+    // 3. Launch the activity
+    context.startActivity(shareIntent)
+}
